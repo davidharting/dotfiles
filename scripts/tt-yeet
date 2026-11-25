@@ -4,8 +4,13 @@ set -eu
 usage() {
   cat <<'EOF'
 Usage: tt-yeet PANE WINDOW
+       tt-yeet -i
 
 Move PANE to the end of WINDOW, beside its last pane. Focus stays put.
+
+  -i      pick the pane (session, window, pane) and then the destination
+          (session, window) from fzf lists of what is running now.
+          Esc goes back one step; Ctrl-C quits.
 
   PANE    pane number in this window (as shown in the pane border)
   WINDOW  window number in this session; it must already exist
@@ -19,21 +24,95 @@ Examples:
 EOF
 }
 
+# Status pick returns when Esc asks to go back a step.
+BACK=10
+
+# pick PROMPT CURRENT: choose one "ID<tab>LABEL" line from stdin with fzf and
+# print its ID. The cursor starts on CURRENT; the preview shows what that
+# target's active pane looks like right now. Returns $BACK on Esc, and fzf's
+# own failure status (130) on Ctrl-C.
+pick() {
+  list=$(cat)
+  pos=$(printf '%s\n' "$list" | awk -F '\t' -v c="$2" '$1 == c { print NR; exit }')
+  # --expect makes Esc print "esc" as the first line instead of aborting, so
+  # it can mean "back" while Ctrl-C still aborts.
+  out=$(printf '%s\n' "$list" | fzf --prompt "$1> " --delimiter '\t' --with-nth 2.. \
+    --layout reverse --bind "load:pos(${pos:-1})" --expect esc \
+    --preview 'tmux capture-pane -ep -t {1}') || return $?
+  [ "$(printf '%s\n' "$out" | head -n 1)" = esc ] && return "$BACK"
+  line=$(printf '%s\n' "$out" | sed -n 2p)
+  printf '%s\n' "${line%%	*}"
+}
+
+pick_session() {
+  tmux list-sessions -F '#{session_id}	#{session_name}  (#{session_windows} windows)' |
+    pick "$1 session" "$2"
+}
+
+pick_window() {
+  tmux list-windows -t "$1" \
+    -F '#{session_id}:#{window_index}	#{window_index}: #{window_name}  (#{window_panes} panes)' |
+    pick "$2 window" "$3"
+}
+
 case "${1:-}" in
   -h | --help)
     usage
     exit 0
     ;;
+  -i)
+    if [ $# -ne 1 ]; then
+      usage >&2
+      exit 2
+    fi
+    ;;
+  *)
+    if [ $# -ne 2 ]; then
+      usage >&2
+      exit 2
+    fi
+    ;;
 esac
-
-if [ $# -ne 2 ]; then
-  usage >&2
-  exit 2
-fi
 
 if [ -z "${TMUX_PANE:-}" ]; then
   echo "tt-yeet: must be run inside tmux" >&2
   exit 1
+fi
+
+if [ "$1" = -i ]; then
+  cur=$(tmux display-message -p -t "$TMUX_PANE" '#{session_id}	#{session_id}:#{window_index}	#{pane_id}')
+  cur_session=$(printf '%s\n' "$cur" | cut -f 1)
+  cur_window=$(printf '%s\n' "$cur" | cut -f 2)
+  cur_pane=$(printf '%s\n' "$cur" | cut -f 3)
+
+  # Each step starts on the previous answer for it, so going back lands on
+  # what you picked rather than on the defaults.
+  src_s='' src_w='' p='' dst_s='' dst_w=''
+  step=1
+  while [ "$step" -le 5 ]; do
+    rc=0
+    case $step in
+      1) src_s=$(pick_session "yeet: pane's" "${src_s:-$cur_session}") || rc=$? ;;
+      2) src_w=$(pick_window "$src_s" "yeet: pane's" "${src_w:-$cur_window}") || rc=$? ;;
+      3) p=$(tmux list-panes -t "$src_w" \
+        -F '#{pane_id}	#{pane_index}: #{pane_current_command}  #{pane_current_path}' |
+        pick "yeet: pane" "${p:-$cur_pane}") || rc=$? ;;
+      4) dst_s=$(pick_session "yeet $p to" "${dst_s:-$src_s}") || rc=$? ;;
+      5) dst_w=$(pick_window "$dst_s" "yeet $p to" "${dst_w:-$src_w}") || rc=$? ;;
+    esac
+    case $rc in
+      0) step=$((step + 1)) ;;
+      "$BACK")
+        # Esc on the first step leaves, like Ctrl-C.
+        [ "$step" -eq 1 ] && exit 130
+        step=$((step - 1))
+        ;;
+      *) exit "$rc" ;;
+    esac
+  done
+
+  # Full targets, so the resolution below passes them through untouched.
+  set -- "$p" "$dst_w"
 fi
 
 # Resolve bare numbers against the pane this command runs in, not whichever
