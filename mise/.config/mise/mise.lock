@@ -997,6 +997,75 @@ checksum_source = "mise-versions"
 url = "https://github.com/epilande/ccmux/releases/download/v1.4.6/ccmux-notifier.zip"
 url_api = "https://api.github.com/repos/epilande/ccmux/releases/assets/712033668"
 
+[[tools."github:getsentry/sentry-cli"]]
+version = "3.8.2"
+backend = "github:getsentry/sentry-cli"
+
+[tools."github:getsentry/sentry-cli"."platforms.linux-arm64"]
+checksum = "sha256:a6f6a0a72280863e9760544fd8ff7d86556f14a4cc205a1ef17a70124f28fc2b"
+checksum_source = "mise-versions"
+url = "https://github.com/getsentry/sentry-cli/releases/download/3.8.2/sentry-cli-linux-arm64-3.8.2.tgz"
+url_api = "https://api.github.com/repos/getsentry/sentry-cli/releases/assets/665583194"
+
+[tools."github:getsentry/sentry-cli"."platforms.linux-arm64-musl"]
+checksum = "sha256:a6f6a0a72280863e9760544fd8ff7d86556f14a4cc205a1ef17a70124f28fc2b"
+checksum_source = "mise-versions"
+url = "https://github.com/getsentry/sentry-cli/releases/download/3.8.2/sentry-cli-linux-arm64-3.8.2.tgz"
+url_api = "https://api.github.com/repos/getsentry/sentry-cli/releases/assets/665583194"
+
+[tools."github:getsentry/sentry-cli"."platforms.linux-x64"]
+checksum = "sha256:9f1bafc04f359a45652be88eed8a95a2dfdd04040dec326ee2e94604787e05d7"
+checksum_source = "mise-versions"
+url = "https://github.com/getsentry/sentry-cli/releases/download/3.8.2/sentry-cli-linux-x64-3.8.2.tgz"
+url_api = "https://api.github.com/repos/getsentry/sentry-cli/releases/assets/665583205"
+
+[tools."github:getsentry/sentry-cli"."platforms.linux-x64-baseline"]
+checksum = "sha256:9f1bafc04f359a45652be88eed8a95a2dfdd04040dec326ee2e94604787e05d7"
+checksum_source = "mise-versions"
+url = "https://github.com/getsentry/sentry-cli/releases/download/3.8.2/sentry-cli-linux-x64-3.8.2.tgz"
+url_api = "https://api.github.com/repos/getsentry/sentry-cli/releases/assets/665583205"
+
+[tools."github:getsentry/sentry-cli"."platforms.linux-x64-musl"]
+checksum = "sha256:9f1bafc04f359a45652be88eed8a95a2dfdd04040dec326ee2e94604787e05d7"
+checksum_source = "mise-versions"
+url = "https://github.com/getsentry/sentry-cli/releases/download/3.8.2/sentry-cli-linux-x64-3.8.2.tgz"
+url_api = "https://api.github.com/repos/getsentry/sentry-cli/releases/assets/665583205"
+
+[tools."github:getsentry/sentry-cli"."platforms.linux-x64-musl-baseline"]
+checksum = "sha256:9f1bafc04f359a45652be88eed8a95a2dfdd04040dec326ee2e94604787e05d7"
+checksum_source = "mise-versions"
+url = "https://github.com/getsentry/sentry-cli/releases/download/3.8.2/sentry-cli-linux-x64-3.8.2.tgz"
+url_api = "https://api.github.com/repos/getsentry/sentry-cli/releases/assets/665583205"
+
+[tools."github:getsentry/sentry-cli"."platforms.macos-arm64"]
+checksum = "sha256:c80d92b6d34eb64fe7402f56cc7968fbb15aab1c763254ad428b55cc98ec7dcf"
+url = "https://github.com/getsentry/sentry-cli/releases/download/3.8.2/sentry-cli-Darwin-arm64"
+url_api = "https://api.github.com/repos/getsentry/sentry-cli/releases/assets/665583200"
+
+[tools."github:getsentry/sentry-cli"."platforms.macos-x64"]
+checksum = "sha256:084591ee1f0a43ba8696ccde30d4a79cd9a70d0fa294c5a10143a340f8f332ff"
+checksum_source = "mise-versions"
+url = "https://github.com/getsentry/sentry-cli/releases/download/3.8.2/sentry-cli-Darwin-x86_64"
+url_api = "https://api.github.com/repos/getsentry/sentry-cli/releases/assets/665583207"
+
+[tools."github:getsentry/sentry-cli"."platforms.macos-x64-baseline"]
+checksum = "sha256:084591ee1f0a43ba8696ccde30d4a79cd9a70d0fa294c5a10143a340f8f332ff"
+checksum_source = "mise-versions"
+url = "https://github.com/getsentry/sentry-cli/releases/download/3.8.2/sentry-cli-Darwin-x86_64"
+url_api = "https://api.github.com/repos/getsentry/sentry-cli/releases/assets/665583207"
+
+[tools."github:getsentry/sentry-cli"."platforms.windows-x64"]
+checksum = "sha256:50009f23c49d6e9ff7624204c7035855303b49c5e326708ee783c1fdf783ac83"
+checksum_source = "mise-versions"
+url = "https://github.com/getsentry/sentry-cli/releases/download/3.8.2/sentry-cli-Windows-x86_64.exe"
+url_api = "https://api.github.com/repos/getsentry/sentry-cli/releases/assets/665583199"
+
+[tools."github:getsentry/sentry-cli"."platforms.windows-x64-baseline"]
+checksum = "sha256:50009f23c49d6e9ff7624204c7035855303b49c5e326708ee783c1fdf783ac83"
+checksum_source = "mise-versions"
+url = "https://github.com/getsentry/sentry-cli/releases/download/3.8.2/sentry-cli-Windows-x86_64.exe"
+url_api = "https://api.github.com/repos/getsentry/sentry-cli/releases/assets/665583199"
+
 [[tools."github:mikefarah/yq"]]
 version = "4.54.3"
 backend = "github:mikefarah/yq"
