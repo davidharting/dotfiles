@@ -5,6 +5,10 @@ worktree-path = "{{ repo_path }}/.wt/{{ (branch[13:] if branch[:13] == 'davidhar
 # Repos needing narrower scope can add a .worktreeinclude.
 [post-start]
 copy-ignored = "wt step copy-ignored"
+# Link .bazelrc.user to the primary worktree's copy instead of copying it, so
+# edits there reach every worktree. A no-op in repos without one.
+bazelrc-user = "if [ -f '{{ primary_worktree_path }}/.bazelrc.user' ]; then ln -sfn '{{ primary_worktree_path }}/.bazelrc.user' .bazelrc.user; fi"
 
 [step.copy-ignored]
-exclude = ["tilt/out/"]
+# .bazelrc.user is linked by the bazelrc-user hook above.
+exclude = ["tilt/out/", ".bazelrc.user"]
