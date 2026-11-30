@@ -1,0 +1,25 @@
+lockfileVersion: '9.0'
+
+settings:
+  autoInstallPeers: true
+  excludeLinksFromLockfile: false
+
+importers:
+
+  .:
+    dependencies:
+      mac-ocr:
+        specifier: 1.2.1
+        version: 1.2.1
+
+packages:
+
+  mac-ocr@1.2.1:
+    resolution: {integrity: sha512-Va4tNmwcgzZAH+BSspoX8YtWburcM8XO9p5sAHnippDUaDkDr2TxJVrPHHoeIhLRgwOqxrsPFpLaXVJKeIAseg==}
+    engines: {node: '>=22'}
+    os: [darwin]
+    hasBin: true
+
+snapshots:
+
+  mac-ocr@1.2.1: {}
