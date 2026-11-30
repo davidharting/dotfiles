@@ -3,6 +3,10 @@
 [[tools.aws-cli]]
 version = "2.39.6"
 backend = "aqua:aws/aws-cli"
+unsupported_platforms = [
+    "windows-x64",
+    "windows-x64-baseline",
+]
 
 [tools.aws-cli."platforms.linux-arm64"]
 checksum = "sha256:5763332bdcb432c19ee122545856fd350c3bb306753212deedcfccc76f4d20c3"
@@ -220,6 +224,10 @@ url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/7
 [[tools.colima]]
 version = "0.10.3"
 backend = "aqua:abiosoft/colima"
+unsupported_platforms = [
+    "windows-x64",
+    "windows-x64-baseline",
+]
 
 [tools.colima."platforms.linux-arm64"]
 checksum = "sha256:ebb69208007484ac36b8a6ba72a797189b0daa88f8b31bc2b563e82b9c91cb70"
@@ -328,6 +336,10 @@ url_api = "https://api.github.com/repos/google/go-containerregistry/releases/ass
 [[tools.delta]]
 version = "0.20.1"
 backend = "aqua:dandavison/delta"
+unsupported_platforms = [
+    "macos-x64",
+    "macos-x64-baseline",
+]
 
 [tools.delta."platforms.linux-arm64"]
 checksum = "sha256:da7f4338f593572ff426ae153e0870e2fdc72729416eff551b40cdeb67940db8"
@@ -828,6 +840,76 @@ checksum = "sha256:444dcaf70575f2566c96b4e67215696676d720c796ea306a6f3595a10dbb1
 url = "https://github.com/agavra/tuicr/releases/download/v0.28.0/tuicr-0.28.0-x86_64-pc-windows-msvc.zip"
 url_api = "https://api.github.com/repos/agavra/tuicr/releases/assets/677491825"
 
+[[tools."github:charmbracelet/freeze"]]
+version = "0.2.2"
+backend = "github:charmbracelet/freeze"
+
+[tools."github:charmbracelet/freeze"."platforms.linux-arm64"]
+checksum = "sha256:ba1164c2e6d573af32df13ddc5868f7cdfc8b9992f26f53695787ca5f4274023"
+checksum_source = "mise-versions"
+url = "https://github.com/charmbracelet/freeze/releases/download/v0.2.2/freeze_0.2.2_Linux_arm64.tar.gz"
+url_api = "https://api.github.com/repos/charmbracelet/freeze/releases/assets/242747207"
+
+[tools."github:charmbracelet/freeze"."platforms.linux-arm64-musl"]
+checksum = "sha256:ba1164c2e6d573af32df13ddc5868f7cdfc8b9992f26f53695787ca5f4274023"
+checksum_source = "mise-versions"
+url = "https://github.com/charmbracelet/freeze/releases/download/v0.2.2/freeze_0.2.2_Linux_arm64.tar.gz"
+url_api = "https://api.github.com/repos/charmbracelet/freeze/releases/assets/242747207"
+
+[tools."github:charmbracelet/freeze"."platforms.linux-x64"]
+checksum = "sha256:012fdbdd16c0c19570f9052aac34d16d93d7d0d3b565b05374cc59492f53539b"
+checksum_source = "mise-versions"
+url = "https://github.com/charmbracelet/freeze/releases/download/v0.2.2/freeze_0.2.2_Linux_x86_64.tar.gz"
+url_api = "https://api.github.com/repos/charmbracelet/freeze/releases/assets/242747186"
+
+[tools."github:charmbracelet/freeze"."platforms.linux-x64-baseline"]
+checksum = "sha256:012fdbdd16c0c19570f9052aac34d16d93d7d0d3b565b05374cc59492f53539b"
+checksum_source = "mise-versions"
+url = "https://github.com/charmbracelet/freeze/releases/download/v0.2.2/freeze_0.2.2_Linux_x86_64.tar.gz"
+url_api = "https://api.github.com/repos/charmbracelet/freeze/releases/assets/242747186"
+
+[tools."github:charmbracelet/freeze"."platforms.linux-x64-musl"]
+checksum = "sha256:012fdbdd16c0c19570f9052aac34d16d93d7d0d3b565b05374cc59492f53539b"
+checksum_source = "mise-versions"
+url = "https://github.com/charmbracelet/freeze/releases/download/v0.2.2/freeze_0.2.2_Linux_x86_64.tar.gz"
+url_api = "https://api.github.com/repos/charmbracelet/freeze/releases/assets/242747186"
+
+[tools."github:charmbracelet/freeze"."platforms.linux-x64-musl-baseline"]
+checksum = "sha256:012fdbdd16c0c19570f9052aac34d16d93d7d0d3b565b05374cc59492f53539b"
+checksum_source = "mise-versions"
+url = "https://github.com/charmbracelet/freeze/releases/download/v0.2.2/freeze_0.2.2_Linux_x86_64.tar.gz"
+url_api = "https://api.github.com/repos/charmbracelet/freeze/releases/assets/242747186"
+
+[tools."github:charmbracelet/freeze"."platforms.macos-arm64"]
+checksum = "sha256:6936ebad96dda73a6c952d7e945106916c4d4345334828109b4db6ddbb9aabee"
+checksum_source = "mise-versions"
+url = "https://github.com/charmbracelet/freeze/releases/download/v0.2.2/freeze_0.2.2_Darwin_arm64.tar.gz"
+url_api = "https://api.github.com/repos/charmbracelet/freeze/releases/assets/242747208"
+
+[tools."github:charmbracelet/freeze"."platforms.macos-x64"]
+checksum = "sha256:7ba01bc3f7f255bee2fe84847e8beeb1caa84914a49f4cf32e0147693d5e385f"
+checksum_source = "mise-versions"
+url = "https://github.com/charmbracelet/freeze/releases/download/v0.2.2/freeze_0.2.2_Darwin_x86_64.tar.gz"
+url_api = "https://api.github.com/repos/charmbracelet/freeze/releases/assets/242747185"
+
+[tools."github:charmbracelet/freeze"."platforms.macos-x64-baseline"]
+checksum = "sha256:7ba01bc3f7f255bee2fe84847e8beeb1caa84914a49f4cf32e0147693d5e385f"
+checksum_source = "mise-versions"
+url = "https://github.com/charmbracelet/freeze/releases/download/v0.2.2/freeze_0.2.2_Darwin_x86_64.tar.gz"
+url_api = "https://api.github.com/repos/charmbracelet/freeze/releases/assets/242747185"
+
+[tools."github:charmbracelet/freeze"."platforms.windows-x64"]
+checksum = "sha256:971fc4b83ca797835505929620012db39a9c5aa849dccca369e852575fb1d344"
+checksum_source = "mise-versions"
+url = "https://github.com/charmbracelet/freeze/releases/download/v0.2.2/freeze_0.2.2_Windows_x86_64.zip"
+url_api = "https://api.github.com/repos/charmbracelet/freeze/releases/assets/242747196"
+
+[tools."github:charmbracelet/freeze"."platforms.windows-x64-baseline"]
+checksum = "sha256:971fc4b83ca797835505929620012db39a9c5aa849dccca369e852575fb1d344"
+checksum_source = "mise-versions"
+url = "https://github.com/charmbracelet/freeze/releases/download/v0.2.2/freeze_0.2.2_Windows_x86_64.zip"
+url_api = "https://api.github.com/repos/charmbracelet/freeze/releases/assets/242747196"
+
 [[tools."github:epilande/ccmux"]]
 version = "1.4.6"
 backend = "github:epilande/ccmux"
@@ -970,6 +1052,10 @@ provenance = "github-attestations"
 [[tools."github:pls-rs/pls"]]
 version = "7.0.0-beta.1"
 backend = "github:pls-rs/pls"
+unsupported_platforms = [
+    "windows-x64",
+    "windows-x64-baseline",
+]
 
 [tools."github:pls-rs/pls"."platforms.linux-arm64"]
 checksum = "sha256:aa8cd48ef114bf70538ee20835d37e6a8f4081846634f7df2d77c3b048cf055e"
@@ -1680,6 +1766,10 @@ url_api = "https://api.github.com/repos/int128/kubelogin/releases/assets/5454238
 [[tools.kubie]]
 version = "0.28.0"
 backend = "aqua:sbstp/kubie"
+unsupported_platforms = [
+    "windows-x64",
+    "windows-x64-baseline",
+]
 
 [tools.kubie."platforms.linux-arm64"]
 checksum = "sha256:04e85711d515d2a81998677d2cdfd6e3d8943dd050b6cd1a5d29ee837b47913e"
@@ -1966,6 +2056,10 @@ backend = "npm:@playwright/cli"
 version = "0.5.11"
 backend = "npm:@readwise/cli"
 
+[[tools."npm:agent-browser"]]
+version = "0.45.0"
+backend = "npm:agent-browser"
+
 [[tools."npm:ccusage"]]
 version = "20.0.51"
 backend = "npm:ccusage"
@@ -2107,6 +2201,10 @@ backend = "pipx:yq"
 [[tools.pitchfork]]
 version = "2.33.1"
 backend = "aqua:jdx/pitchfork"
+unsupported_platforms = [
+    "macos-x64",
+    "macos-x64-baseline",
+]
 
 [tools.pitchfork."platforms.linux-arm64"]
 checksum = "sha256:bdae8c91b2339a6237e11068ae5e941ce1e19606a8573e17eadb25c0e225707d"
@@ -2212,6 +2310,10 @@ url = "https://ftp.postgresql.org/pub/source/v18.6/postgresql-18.6.tar.gz"
 [[tools.pre-commit]]
 version = "4.7.0"
 backend = "aqua:pre-commit/pre-commit"
+unsupported_platforms = [
+    "windows-x64",
+    "windows-x64-baseline",
+]
 
 [tools.pre-commit."platforms.linux-arm64"]
 checksum = "sha256:393488513aed286d7a5a978a1fe79b2f5a8802927242a2d241ff10c1a8e8c885"
@@ -2674,6 +2776,10 @@ url = "https://releases.hashicorp.com/terraform/1.17.2/terraform_1.17.2_windows_
 [[tools.tlrc]]
 version = "1.13.1"
 backend = "aqua:tldr-pages/tlrc"
+unsupported_platforms = [
+    "linux-arm64",
+    "linux-arm64-musl",
+]
 
 [tools.tlrc."platforms.linux-x64"]
 checksum = "sha256:e63b80e180b956ae2114c39d7fb10e607ffaa46b6d8c370d90868389a228584d"
@@ -2732,6 +2838,10 @@ provenance = "github-attestations"
 [[tools.tmux]]
 version = "3.8"
 backend = "aqua:tmux/tmux-builds"
+unsupported_platforms = [
+    "windows-x64",
+    "windows-x64-baseline",
+]
 
 [tools.tmux."platforms.linux-arm64"]
 checksum = "sha256:f399311b1159705e69839eaf4f6f68c8b8540dc3a8538b87c30dedb9c3c7fc23"
@@ -2903,6 +3013,76 @@ url = "https://releases.hashicorp.com/vault/2.2.2/vault_2.2.2_windows_amd64.zip"
 [tools.vault."platforms.windows-x64-baseline"]
 checksum = "sha256:23dc7f8928d755c5b885a82bcc69323616bb856a28973c0dad7aaa24ce0a7d6d"
 url = "https://releases.hashicorp.com/vault/2.2.2/vault_2.2.2_windows_amd64.zip"
+
+[[tools.vhs]]
+version = "0.12.1"
+backend = "aqua:charmbracelet/vhs"
+
+[tools.vhs."platforms.linux-arm64"]
+checksum = "sha256:0b27029809fcc2ca2c381cceb854cbe03479a0f229b963e9bc3a2f2c36ffd3e7"
+url = "https://github.com/charmbracelet/vhs/releases/download/v0.12.1/vhs_0.12.1_Linux_arm64.tar.gz"
+url_api = "https://api.github.com/repos/charmbracelet/vhs/releases/assets/585610198"
+provenance = "cosign"
+
+[tools.vhs."platforms.linux-arm64-musl"]
+checksum = "sha256:0b27029809fcc2ca2c381cceb854cbe03479a0f229b963e9bc3a2f2c36ffd3e7"
+url = "https://github.com/charmbracelet/vhs/releases/download/v0.12.1/vhs_0.12.1_Linux_arm64.tar.gz"
+url_api = "https://api.github.com/repos/charmbracelet/vhs/releases/assets/585610198"
+provenance = "cosign"
+
+[tools.vhs."platforms.linux-x64"]
+checksum = "sha256:eb33787a5b1cebf91fe0b18bd231e2d71d36c1ff4babd99ddac1a6ab411efd10"
+url = "https://github.com/charmbracelet/vhs/releases/download/v0.12.1/vhs_0.12.1_Linux_x86_64.tar.gz"
+url_api = "https://api.github.com/repos/charmbracelet/vhs/releases/assets/585610189"
+provenance = "cosign"
+
+[tools.vhs."platforms.linux-x64-baseline"]
+checksum = "sha256:eb33787a5b1cebf91fe0b18bd231e2d71d36c1ff4babd99ddac1a6ab411efd10"
+url = "https://github.com/charmbracelet/vhs/releases/download/v0.12.1/vhs_0.12.1_Linux_x86_64.tar.gz"
+url_api = "https://api.github.com/repos/charmbracelet/vhs/releases/assets/585610189"
+provenance = "cosign"
+
+[tools.vhs."platforms.linux-x64-musl"]
+checksum = "sha256:eb33787a5b1cebf91fe0b18bd231e2d71d36c1ff4babd99ddac1a6ab411efd10"
+url = "https://github.com/charmbracelet/vhs/releases/download/v0.12.1/vhs_0.12.1_Linux_x86_64.tar.gz"
+url_api = "https://api.github.com/repos/charmbracelet/vhs/releases/assets/585610189"
+provenance = "cosign"
+
+[tools.vhs."platforms.linux-x64-musl-baseline"]
+checksum = "sha256:eb33787a5b1cebf91fe0b18bd231e2d71d36c1ff4babd99ddac1a6ab411efd10"
+url = "https://github.com/charmbracelet/vhs/releases/download/v0.12.1/vhs_0.12.1_Linux_x86_64.tar.gz"
+url_api = "https://api.github.com/repos/charmbracelet/vhs/releases/assets/585610189"
+provenance = "cosign"
+
+[tools.vhs."platforms.macos-arm64"]
+checksum = "sha256:b5b524ed60c949eb80dfb685a18eeb135eb863c97f7279689b4e153363cd27c5"
+url = "https://github.com/charmbracelet/vhs/releases/download/v0.12.1/vhs_0.12.1_Darwin_arm64.tar.gz"
+url_api = "https://api.github.com/repos/charmbracelet/vhs/releases/assets/585610194"
+provenance = "cosign"
+
+[tools.vhs."platforms.macos-x64"]
+checksum = "sha256:24596d14673251496e37f5cd984ad0a1d864f3d1c4ec1f2eca251f6b9fe6367d"
+url = "https://github.com/charmbracelet/vhs/releases/download/v0.12.1/vhs_0.12.1_Darwin_x86_64.tar.gz"
+url_api = "https://api.github.com/repos/charmbracelet/vhs/releases/assets/585610187"
+provenance = "cosign"
+
+[tools.vhs."platforms.macos-x64-baseline"]
+checksum = "sha256:24596d14673251496e37f5cd984ad0a1d864f3d1c4ec1f2eca251f6b9fe6367d"
+url = "https://github.com/charmbracelet/vhs/releases/download/v0.12.1/vhs_0.12.1_Darwin_x86_64.tar.gz"
+url_api = "https://api.github.com/repos/charmbracelet/vhs/releases/assets/585610187"
+provenance = "cosign"
+
+[tools.vhs."platforms.windows-x64"]
+checksum = "sha256:acaefb840663123fb9cf4a211b5ca8d14bf248e30780a0a436fab7a675615f26"
+url = "https://github.com/charmbracelet/vhs/releases/download/v0.12.1/vhs_0.12.1_Windows_x86_64.zip"
+url_api = "https://api.github.com/repos/charmbracelet/vhs/releases/assets/585610191"
+provenance = "cosign"
+
+[tools.vhs."platforms.windows-x64-baseline"]
+checksum = "sha256:acaefb840663123fb9cf4a211b5ca8d14bf248e30780a0a436fab7a675615f26"
+url = "https://github.com/charmbracelet/vhs/releases/download/v0.12.1/vhs_0.12.1_Windows_x86_64.zip"
+url_api = "https://api.github.com/repos/charmbracelet/vhs/releases/assets/585610191"
+provenance = "cosign"
 
 [[tools.worktrunk]]
 version = "0.81.0"
