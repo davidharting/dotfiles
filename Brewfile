@@ -42,6 +42,7 @@ cask "docker-desktop"     # skip if colima covers your needs
 cask "iterm2"
 cask "jetbrains-toolbox"
 cask "google-cloud-sdk" # skip if using mise's gcloud
+cask "anomalyco/tap/hex" # local voice dictation; also links the hex CLI
 
 # Fonts
 cask "font-iosevka-term-nerd-font"
