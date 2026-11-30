@@ -2079,12 +2079,6 @@ url = "https://nodejs.org/dist/v26.13.0/node-v26.13.0-win-x64.zip"
 checksum = "sha256:dcc60d59a0746999f99064a01c020445d54d84228c691cdbf25b49ac3b59150a"
 url = "https://nodejs.org/dist/v26.13.0/node-v26.13.0-win-x64.zip"
 
-[[tools."npm:@doist/todoist-cli"]]
-version = "5.12.1"
-aube = { path = "locks/npm-doist-todoist-cli/5.12.1", digest = "sha256:9de1ae0bfcb4a8567e5429def6536495539c79f73ca84651d1f74d4b7b78354f" }
-backend = "npm:@doist/todoist-cli"
-specifiers = ["latest"]
-
 [[tools."npm:@openai/codex"]]
 version = "0.169.0"
 aube = { path = "locks/npm-openai-codex/0.169.0", digest = "sha256:e915722ce8a03b3f86a87607ec4702691d8f44ec8e817b505b9914a6e895aad9" }
@@ -2101,6 +2095,12 @@ specifiers = ["latest"]
 version = "0.5.11"
 aube = { path = "locks/npm-readwise-cli/0.5.11", digest = "sha256:a5bc40e4d329caea778a4c7e0275461b4605540875c863081dd2901c2739c3d7" }
 backend = "npm:@readwise/cli"
+specifiers = ["latest"]
+
+[[tools."npm:@todoist/cli"]]
+version = "7.6.3"
+aube = { path = "locks/npm-todoist-cli/7.6.3", digest = "sha256:aed09a9a20b2f0f184ea4b4589b1b6b9894ce2dbf264911ddfb23a57f63f7386" }
+backend = "npm:@todoist/cli"
 specifiers = ["latest"]
 
 [[tools."npm:agent-browser"]]
