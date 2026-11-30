@@ -90,7 +90,17 @@ Every commit must be signed so it can be verified. Never bypass commit signing o
 
 If the 1Password agent prevents signing, assume David could not unlock 1Password at that moment. Continue making productive progress without committing, then tell David at the end of the turn that you were unable to commit.
 
-Do not try to cryptographically verify the signature yourself. GitHub is responsible for validating signatures. Commands like `git verify-commit` will fail locally, and you must never create or modify an allowed-signers file to make them pass. To confirm a commit is signed, just check that a signature is present, e.g. `git cat-file -p HEAD | grep -q '^gpgsig'` or inspect the commit with `git show`.
+## Checking whether a commit is signed
+
+Do not try to cryptographically verify the signature yourself. GitHub is responsible for validating signatures. Commits are signed with an SSH key via 1Password, and `gpg.ssh.allowedSignersFile` may not be configured locally, so commands like `git verify-commit` or `git log --format='%G?'` will fail or report `N` ("cannot verify") even for correctly signed commits. Never conclude a commit is unsigned — or amend/re-sign it — based on those alone, and never create or modify an allowed-signers file just to make them pass.
+
+To confirm a commit is signed, just check that a signature is present as the `gpgsig` header on the commit object:
+
+```
+git cat-file commit HEAD | grep -q '^gpgsig' && echo signed || echo unsigned
+```
+
+If the header is present, the commit is signed and GitHub will verify it against David's registered signing key. Only treat a commit as unsigned when the `gpgsig` header is absent.
 
 History is a communication artifact, not a log, and who it is communicating with changes once a branch is under review.
 
