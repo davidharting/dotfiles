@@ -14,6 +14,8 @@ The same applies to how work is divided. Propose the split -- PRs, commits, tick
 
 Treat requests to write, draft, or prepare Linear content as draft-only. Do not post, create, update, or comment in Linear unless David explicitly confirms that the specific content should be published.
 
+Exception: verification documents published by the `verify` skill, and their sub-documents, may be created and updated without per-content confirmation once David has approved the verification plan.
+
 # Verify before claiming
 
 Never assert how something behaves without first reading the source or running the code. Specifically:
