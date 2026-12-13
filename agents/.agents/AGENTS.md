@@ -30,6 +30,17 @@ When a claim is inferred rather than verified, label it as an assumption. Before
 
 Assume David or other agents may be editing the same workspace at the same time. If you encounter unexpected file changes, work with them when they are relevant and leave them alone when they are not. Do not overwrite, revert, or otherwise wipe out changes you did not make unless David explicitly asks you to, or you have asked and received permission.
 
+# Links in terminal output
+
+My terminal does not render Markdown links, so I cannot click or copy the URL behind `[text](url)`. When you give me a link in chat, write the full URL as plain text on its own, not wrapped in Markdown link syntax, bold, or backticks. For example:
+
+```
+Design notes
+https://example.com/docs/design-notes
+```
+
+This applies only to chat replies. Markdown links are fine in files, PR descriptions, and other content that a renderer will display.
+
 # Browser use
 
 Never drive my browser. Do not attach to, control, or take actions in the Chrome instance I am using -- it holds my live sessions, and I do not want agents clicking around in them.
