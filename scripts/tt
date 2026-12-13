@@ -1,0 +1,59 @@
+#!/bin/sh
+set -eu
+
+# Attach to (or create) a tmux session named after a task.
+#
+# Unlike tat, a task session is identified by its name rather than a directory,
+# and it starts with a single window instead of sesh's default layout. Each task
+# still gets its own directory, ~/tt/tasks/<slug>, as the session's start path:
+# it gives the task a home for notes that outlives the session, and because the
+# path is unique to the task, tat (which matches sessions by start path) never
+# mistakes a task session for a repo's session.
+
+usage() {
+  cat <<'EOF'
+Usage: tt TASK NAME...
+
+Switch to the tmux session named TASK NAME, creating it (one window, started in
+~/tt/tasks/<slug>) if it does not exist. All arguments are joined with spaces,
+so quoting is optional. ":" and "." become "-" because tmux reads them as
+session:window.pane separators in targets.
+
+Examples:
+  tt GROW-1234 rotate deploy certs
+  tt "Q1 planning notes"
+EOF
+}
+
+case "${1:-}" in
+  -h | --help)
+    usage
+    exit 0
+    ;;
+  "")
+    usage >&2
+    exit 2
+    ;;
+esac
+
+name="$(printf '%s' "$*" | sed -e 's/[:.]/-/g' -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//')"
+slug="$(printf '%s' "$name" | tr '[:upper:]' '[:lower:]' \
+  | sed -e 's/[^a-z0-9][^a-z0-9]*/-/g' -e 's/^-//' -e 's/-$//')"
+
+if [ -z "$slug" ]; then
+  echo "tt: task name must contain a letter or digit" >&2
+  exit 2
+fi
+
+dir="$HOME/tt/tasks/$slug"
+mkdir -p "$dir"
+
+# The "=" prefix makes tmux match the session name exactly, not as a prefix.
+if ! tmux has-session -t "=$name" 2>/dev/null; then
+  tmux new-session -d -s "$name" -c "$dir"
+fi
+
+if [ -n "${TMUX:-}" ]; then
+  exec tmux switch-client -t "=$name"
+fi
+exec tmux attach-session -t "=$name"
