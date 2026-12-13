@@ -27,6 +27,8 @@ zoxide = "latest"
 uv = "latest"
 go = "latest"
 docker-cli = "latest"
+# Docker Sandboxes CLI. bin/sbx in the release tarball symlinks into the signed Sbx.app.
+"github:docker/sbx-releases" = { version = "latest", bin_path = "bin" }
 colima = "latest"
 claude = "latest"
 node = "latest"
