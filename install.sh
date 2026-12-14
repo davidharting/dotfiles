@@ -16,6 +16,10 @@ if [ -f ~/.zshrc ] && [ ! -L ~/.zshrc ]; then
   mv ~/.zshrc ~/.zshrc.bak
 fi
 
+# ccmux keeps its log, PID and session markers beside its config, so stow
+# must link only the file, not fold the whole directory into this repo.
+mkdir -p ~/.config/ccmux
+
 # Stow all packages
 echo "Linking config packages..."
 for dir in "$DOTFILES_DIR"/*/; do

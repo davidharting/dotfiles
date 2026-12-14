@@ -1,0 +1,29 @@
+{
+  "columns": {
+    "row1": {
+      "left": [
+        "index",
+        "status:full",
+        "project:full",
+        "branch"
+      ],
+      "right": [
+        "agent:full",
+        "version",
+        "pane",
+        "time"
+      ]
+    },
+    "row2": {
+      "left": [
+        "prompt"
+      ],
+      "right": [
+        "pr:full"
+      ]
+    }
+  },
+  "additionalClaudeConfigDirs": [
+    "~/.local/state/devbox/claude"
+  ]
+}
