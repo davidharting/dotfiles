@@ -45,14 +45,14 @@ pick() {
 }
 
 pick_session() {
-  tmux list-sessions -F '#{session_id}	#{session_name}  (#{session_windows} windows)' |
-    pick "$1 session" "$2"
+  tmux list-sessions -F '#{session_id}	#{session_name}  (#{session_windows} windows)' \
+    | pick "$1 session" "$2"
 }
 
 pick_window() {
   tmux list-windows -t "$1" \
-    -F '#{session_id}:#{window_index}	#{window_index}: #{window_name}  (#{window_panes} panes)' |
-    pick "$2 window" "$3"
+    -F '#{session_id}:#{window_index}	#{window_index}: #{window_name}  (#{window_panes} panes)' \
+    | pick "$2 window" "$3"
 }
 
 case "${1:-}" in
@@ -95,8 +95,8 @@ if [ "$1" = -i ]; then
       1) src_s=$(pick_session "yeet: pane's" "${src_s:-$cur_session}") || rc=$? ;;
       2) src_w=$(pick_window "$src_s" "yeet: pane's" "${src_w:-$cur_window}") || rc=$? ;;
       3) p=$(tmux list-panes -t "$src_w" \
-        -F '#{pane_id}	#{pane_index}: #{pane_current_command}  #{pane_current_path}' |
-        pick "yeet: pane" "${p:-$cur_pane}") || rc=$? ;;
+        -F '#{pane_id}	#{pane_index}: #{pane_current_command}  #{pane_current_path}' \
+        | pick "yeet: pane" "${p:-$cur_pane}") || rc=$? ;;
       4) dst_s=$(pick_session "yeet $p to" "${dst_s:-$src_s}") || rc=$? ;;
       5) dst_w=$(pick_window "$dst_s" "yeet $p to" "${dst_w:-$src_w}") || rc=$? ;;
     esac
