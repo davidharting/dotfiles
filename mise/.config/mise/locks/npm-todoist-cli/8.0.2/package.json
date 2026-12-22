@@ -2,6 +2,6 @@
   "name": "mise-npm-install",
   "private": true,
   "dependencies": {
-    "mac-ocr": "1.2.1"
+    "@todoist/cli": "8.0.2"
   }
 }

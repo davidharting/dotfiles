@@ -9,17 +9,17 @@ importers:
   .:
     dependencies:
       mac-ocr:
-        specifier: 1.2.1
-        version: 1.2.1
+        specifier: 2.0.1
+        version: 2.0.1
 
 packages:
 
-  mac-ocr@1.2.1:
-    resolution: {integrity: sha512-Va4tNmwcgzZAH+BSspoX8YtWburcM8XO9p5sAHnippDUaDkDr2TxJVrPHHoeIhLRgwOqxrsPFpLaXVJKeIAseg==}
+  mac-ocr@2.0.1:
+    resolution: {integrity: sha512-/JE2ifVnw0MIaPDjmsfIpDY6CrMJnoa9dTxA09bWKIDPQ2flUlLi64EXQvT0aoiJoe/8fHL8LV/0ZENG4ynOxA==}
     engines: {node: '>=22'}
     os: [darwin]
     hasBin: true
 
 snapshots:
 
-  mac-ocr@1.2.1: {}
+  mac-ocr@2.0.1: {}
