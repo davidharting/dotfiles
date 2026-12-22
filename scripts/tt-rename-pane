@@ -1,0 +1,72 @@
+#!/bin/sh
+set -eu
+
+usage() {
+  cat <<'EOF'
+Usage: tt-rename-pane [-t PANE] NAME...
+
+Set the title shown in a pane's border to NAME, and stop the program running in
+it (a shell prompt, Claude Code, vim) from changing the title afterwards. All
+NAME arguments are joined with spaces, so quoting is optional.
+
+  -t PANE  rename PANE instead of the pane this command runs in: a pane number
+           in this window (as shown in the pane border), or a full tmux target
+           such as 3.2, work:3.2 or %7
+
+Examples:
+  tt-rename-pane api server         this pane
+  tt-rename-pane -t 1 api server    pane 1 of this window
+  tt-rename-pane -t 3.2 logs        pane 2 of window 3
+EOF
+}
+
+case "${1:-}" in
+  -h | --help)
+    usage
+    exit 0
+    ;;
+esac
+
+pane=${TMUX_PANE:-}
+while getopts t: opt; do
+  case $opt in
+    t) pane=$OPTARG ;;
+    *)
+      usage >&2
+      exit 2
+      ;;
+  esac
+done
+shift $((OPTIND - 1))
+
+if [ $# -eq 0 ]; then
+  usage >&2
+  exit 2
+fi
+
+if [ -z "${TMUX_PANE:-}" ]; then
+  echo "tt-rename-pane: must be run inside tmux" >&2
+  exit 1
+fi
+
+name=$*
+
+# Resolve bare numbers against the pane this command runs in, not whichever
+# window the client happens to be looking at.
+here=$(tmux display-message -p -t "$TMUX_PANE" '#{session_name}:#{window_index}')
+
+case $pane in
+  *[:%]*) target=$pane ;;
+  *.*) target="${here%:*}:$pane" ;;
+  *) target="$here.$pane" ;;
+esac
+
+# display-message falls back to the current pane when its target doesn't
+# exist, so check the target with list-panes, which errors instead.
+tmux list-panes -t "$target" >/dev/null
+target_id=$(tmux display-message -p -t "$target" '#{pane_id}')
+
+# Programs retitle their pane with escape sequences; turning that off for this
+# pane is what keeps the name.
+tmux set-option -p -t "$target_id" allow-set-title off
+tmux select-pane -t "$target_id" -T "$name"
